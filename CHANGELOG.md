@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 4.0.0-alpha1: PHP 8.0 and Twig 3 requirement
+
+Dropped support for PHP <8.0
+
+Other upgrades:
+
+* dropped support for Twig <3.0
+* upgraded memio/model (from ^3.0 to ^4.0)
+* upgraded memio/pretty-printer (from ^3.0 to ^4.0)
+
 ## v3.0.4: Fixed Model v3 usage (more!)
 
 Update Whitespace extension for model v3 API:
