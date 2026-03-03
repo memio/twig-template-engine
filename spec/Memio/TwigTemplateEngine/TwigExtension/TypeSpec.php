@@ -34,4 +34,14 @@ class TypeSpec extends ObjectBehavior
     {
         $this->filterNamespace('?Vendor\Project\MyClass')->shouldBe('?MyClass');
     }
+
+    public function it_strips_namespaces_from_union_type_parts()
+    {
+        $this->filterNamespace('Vendor\Project\Foo|string|null')->shouldBe('Foo|string|null');
+    }
+
+    public function it_passes_through_non_object_union_types()
+    {
+        $this->filterNamespace('string|int')->shouldBe('string|int');
+    }
 }

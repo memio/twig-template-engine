@@ -1,4 +1,4 @@
-{{ has_typehint(argument) ? (argument.type.isNullable ? '?' : '') ~ argument.type.name|filter_namespace ~ ' ' }}${{ argument.name -}}
-{% if argument.defaultValue%}
- = {{ argument.defaultValue|raw -}}
-{% endif %}
+{% for attribute in argument.attributes %}#[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}] {% endfor %}
+{{- argument.visibility is not empty ? argument.visibility ~ ' ' }}
+{{- has_typehint(argument) ? ((argument.type.isNullable and not argument.type.isUnionType) ? '?' : '') ~ argument.type.name|filter_namespace ~ ' ' }}${{ argument.name -}}
+{% if argument.defaultValue%} = {{ argument.defaultValue|raw -}}{% endif %}

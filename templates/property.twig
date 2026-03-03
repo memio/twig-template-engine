@@ -1,3 +1,6 @@
+{% for attribute in property.attributes %}
+    #[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
 {% if property.propertyPhpdoc %}{% include 'phpdoc/property_phpdoc.twig' with {'property_phpdoc': property.propertyPhpdoc} %}{% endif %}
 {#- Trimming lines #}
     {{ property.visibility ~ ' ' }}

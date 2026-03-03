@@ -71,6 +71,21 @@ class Type extends AbstractExtension
         $stringType = ltrim(ltrim($stringType, '?'));
 
         $type = new ModelType($stringType);
+
+        if ($type->isUnionType) {
+            $filteredParts = [];
+            foreach ($type->types as $part) {
+                if ($part->isObject()) {
+                    $fqn = new FullyQualifiedName($part->name);
+                    $filteredParts[] = $fqn->getName();
+                } else {
+                    $filteredParts[] = $part->name;
+                }
+            }
+
+            return implode('|', $filteredParts);
+        }
+
         if (!$type->isObject()) {
             return $nullablePrefix.$stringType;
         }

@@ -1,3 +1,6 @@
+{% for attribute in objekt.attributes %}
+#[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
 {% if objekt.structurePhpdoc %}{% include 'phpdoc/structure_phpdoc.twig' with {'structure_phpdoc': objekt.structurePhpdoc} %}{% endif %}
 {{ objekt.isAbstract ? 'abstract ' }}{{ objekt.isFinal ? 'final ' }}class {{ objekt.name }}
     {{- objekt.hasParent ? ' extends ' ~ objekt.parent.name }}

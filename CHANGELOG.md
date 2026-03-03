@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 4.0.0-alpha2: Attribute, union type and constructor promotion support
+
+* added attribute rendering for arguments, methods, properties, constants, classes and interfaces
+* added union type support (namespace filtering per part, correct nullable syntax)
+* added constructor property promotion support (visibility prefix on arguments)
+
 ## 4.0.0-alpha1: PHP 8.0 and Twig 3 requirement
 
 Dropped support for PHP <8.0

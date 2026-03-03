@@ -1,2 +1,5 @@
+{% for attribute in constant.attributes %}
+    #[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
     const {{ constant.name }} = {{ constant.value|raw }};
 {#- Trimming lines -#}

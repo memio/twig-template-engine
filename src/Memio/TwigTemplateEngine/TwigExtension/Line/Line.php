@@ -15,9 +15,9 @@ use Memio\PrettyPrinter\Exception\InvalidArgumentException;
 
 class Line
 {
-    private $strategies = [];
+    private array $strategies = [];
 
-    public function add(LineStrategy $lineStrategy)
+    public function add(LineStrategy $lineStrategy): void
     {
         $this->strategies[] = $lineStrategy;
     }

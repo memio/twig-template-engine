@@ -45,13 +45,26 @@ class Whitespace extends AbstractExtension
         $longestElement = $elementLength;
         foreach ($collection as $element) {
             if (ParameterTag::class === $element::class) {
-                $type = $element->type->getName();
-                if ($element->type->isObject()) {
-                    $fullyQualifiedName = new FullyQualifiedName($type);
-                    $type = $fullyQualifiedName->getName();
-                }
-                if ($element->type->isNullable) {
-                    $type = '?'.$type;
+                if ($element->type->isUnionType) {
+                    $filteredParts = [];
+                    foreach ($element->type->types as $part) {
+                        if ($part->isObject()) {
+                            $fqn = new FullyQualifiedName($part->name);
+                            $filteredParts[] = $fqn->getName();
+                        } else {
+                            $filteredParts[] = $part->name;
+                        }
+                    }
+                    $type = implode('|', $filteredParts);
+                } else {
+                    $type = $element->type->getName();
+                    if ($element->type->isObject()) {
+                        $fullyQualifiedName = new FullyQualifiedName($type);
+                        $type = $fullyQualifiedName->getName();
+                    }
+                    if ($element->type->isNullable) {
+                        $type = '?'.$type;
+                    }
                 }
                 $longestElement = max($longestElement, strlen($type));
             }
@@ -69,7 +82,7 @@ class Whitespace extends AbstractExtension
         $indentedLines = [];
         if ('code' === $type) {
             foreach ($lines as $line) {
-                $indentedLines[] = '    '.$line;
+                $indentedLines[] = str_repeat('    ', $level).$line;
             }
         }
         if ('phpdoc' === $type) {
