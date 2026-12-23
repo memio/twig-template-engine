@@ -1,4 +1,8 @@
 <?php
+{% if file.isStrict %}
+
+declare(strict_types=1);
+{% endif %}
 {% if file.licensePhpdoc is not empty %}
 
 {% include 'phpdoc/license_phpdoc.twig' with { 'license_phpdoc': file.licensePhpdoc } only %}

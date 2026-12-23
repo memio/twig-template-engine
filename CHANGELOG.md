@@ -5,6 +5,10 @@
 * added attribute rendering for arguments, methods, properties, constants, classes and interfaces
 * added union type support (namespace filtering per part, correct nullable syntax)
 * added constructor property promotion support (visibility prefix on arguments)
+* added `declare(strict_types=1)` to files, unless `File::removeStrict()` is called
+* added property types, `final` methods and variadic arguments
+* added attributes on interface methods
+* fixed default values set to `0`, which weren't printed
 
 ## 4.0.0-alpha1: PHP 8.0 and Twig 3 requirement
 

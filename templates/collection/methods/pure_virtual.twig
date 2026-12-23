@@ -1,3 +1,6 @@
+{% for attribute in method.attributes %}
+    #[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
 {% if method.methodPhpdoc %}{% include 'phpdoc/method_phpdoc.twig' with {'method_phpdoc': method.methodPhpdoc} %}{% endif %}
     {{ method.visibility ~ (method.visibility is not empty ? ' ') -}}
     function {{ method.name }}({% include 'collection/argument_collection.twig' with {
