@@ -3,12 +3,12 @@
 {% endfor %}
 {% if method.methodPhpdoc %}{% include 'phpdoc/method_phpdoc.twig' with {'method_phpdoc': method.methodPhpdoc} %}{% endif %}
     {{ method.isFinal ? 'final ' }}
+    {{- method.isAbstract ? 'abstract ' }}
     {{- method.visibility ~ (method.visibility is not empty ? ' ') }}
     {{- method.isStatic ? 'static ' -}}
-    {{- method.isAbstract ? 'abstract ' -}}
     function {{ method.name }}({% include 'collection/argument_collection.twig' with {
         'argument_collection': method.arguments,
         'length_restriction': 22 + method.name | length
-    } only %}){{ method.returnType is not empty ? ' : ' ~ method.returnType|filter_namespace : '' -}}
+    } only %}){{ method.returnType is not empty ? ': ' ~ method.returnType|filter_namespace : '' -}}
     {%- include 'method_body.twig' with { 'method': method } only %}
 {#- Trimming lines -#}
