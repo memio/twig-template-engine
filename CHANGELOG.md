@@ -45,6 +45,11 @@ Other upgrades:
 * upgraded memio/model (from ^3.0 to ^4.0)
 * upgraded memio/pretty-printer (from ^3.0 to ^4.0)
 
+## 4.0.0: PHP 8.0, twig 3
+
+* dropped support for PHP < 8.0
+* dropped support for twig < 3.0
+
 ## v3.0.4: Fixed Model v3 usage (more!)
 
 Update Whitespace extension for model v3 API:
