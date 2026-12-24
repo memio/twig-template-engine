@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 4.0.0-alpha5: PHP 8.2 requirement, readonly classes and typed constants
+
+Dropped support for PHP <8.2
+
+* added `readonly` classes (PHP 8.2)
+* added typed constants (PHP 8.3)
+* added unions of intersection types, e.g. `(Countable&Iterator)|null` (PHP 8.2)
+* upgraded dev tooling to PHP 8.2 rules, phpspec 8
+
 ## 4.0.0-alpha4: PSR-12 methods
 
 * removed the space printed before the colon of return types: `getName(): string`

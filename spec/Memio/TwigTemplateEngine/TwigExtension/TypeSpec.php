@@ -52,6 +52,11 @@ class TypeSpec extends ObjectBehavior
         $this->filterNamespace('Countable&Vendor\Project\Foo')->shouldBe('Countable&Foo');
     }
 
+    public function it_strips_namespaces_from_unions_of_intersection_types()
+    {
+        $this->filterNamespace('(Countable&Vendor\Project\Foo)|Vendor\Project\Bar|null')->shouldBe('(Countable&Foo)|Bar|null');
+    }
+
     public function it_can_tell_if_a_model_is_an_enum()
     {
         $this->isEnum(new Enum('Vendor\Project\Status'))->shouldBe(true);

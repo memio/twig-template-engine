@@ -2,7 +2,7 @@
 #[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
 {% endfor %}
 {% if objekt.structurePhpdoc %}{% include 'phpdoc/structure_phpdoc.twig' with {'structure_phpdoc': objekt.structurePhpdoc} %}{% endif %}
-{{ objekt.isAbstract ? 'abstract ' }}{{ objekt.isFinal ? 'final ' }}class {{ objekt.name }}
+{{ objekt.isAbstract ? 'abstract ' }}{{ objekt.isFinal ? 'final ' }}{{ objekt.isReadonly ? 'readonly ' }}class {{ objekt.name }}
     {{- objekt.hasParent ? ' extends ' ~ objekt.parent.name }}
     {{- objekt.contracts is not empty ? ' implements ' }}
     {%- include 'collection/contract_collection.twig' with { 'contract_collection': objekt.contracts } only %}

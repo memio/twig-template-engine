@@ -82,12 +82,8 @@ class Type extends AbstractExtension
         if ([] !== $type->types) {
             $filteredParts = [];
             foreach ($type->types as $part) {
-                if ($part->isObject()) {
-                    $fqn = new FullyQualifiedName($part->name);
-                    $filteredParts[] = $fqn->getName();
-                } else {
-                    $filteredParts[] = $part->name;
-                }
+                $filteredPart = $this->filterNamespace($part->name);
+                $filteredParts[] = $part->isIntersectionType ? "($filteredPart)" : $filteredPart;
             }
 
             return implode($type->isIntersectionType ? '&' : '|', $filteredParts);

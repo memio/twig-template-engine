@@ -3,5 +3,6 @@
 {% endfor %}
     {{ constant.isFinal ? 'final ' }}
     {{- constant.visibility is not empty ? constant.visibility ~ ' ' -}}
-    const {{ constant.name }} = {{ constant.value|raw }};
+    const {{ constant.type is not null ? ((constant.type.isNullable and not constant.type.isUnionType) ? '?' : '') ~ constant.type.name|filter_namespace ~ ' ' -}}
+    {{ constant.name }} = {{ constant.value|raw }};
 {#- Trimming lines -#}
