@@ -20,22 +20,22 @@ use Twig\TwigFunction;
 
 class Whitespace extends AbstractExtension
 {
-    public function __construct(private Line $line)
+    public function __construct(private readonly Line $line)
     {
     }
 
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('needs_line_after', [$this->line, 'needsLineAfter']),
+            new TwigFunction('needs_line_after', $this->line->needsLineAfter(...)),
         ];
     }
 
     public function getFilters(): array
     {
         return [
-            new TwigFilter('align', [$this, 'align']),
-            new TwigFilter('indent', [$this, 'indent']),
+            new TwigFilter('align', $this->align(...)),
+            new TwigFilter('indent', $this->indent(...)),
         ];
     }
 
@@ -45,10 +45,26 @@ class Whitespace extends AbstractExtension
         $longestElement = $elementLength;
         foreach ($collection as $element) {
             if (ParameterTag::class === $element::class) {
-                $type = $element->type->getName();
-                if ($element->type->isObject()) {
-                    $fullyQualifiedName = new FullyQualifiedName($type);
-                    $type = $fullyQualifiedName->getName();
+                if ([] !== $element->type->types) {
+                    $filteredParts = [];
+                    foreach ($element->type->types as $part) {
+                        if ($part->isObject()) {
+                            $fqn = new FullyQualifiedName($part->name);
+                            $filteredParts[] = $fqn->getName();
+                        } else {
+                            $filteredParts[] = $part->name;
+                        }
+                    }
+                    $type = implode($element->type->isIntersectionType ? '&' : '|', $filteredParts);
+                } else {
+                    $type = $element->type->getName();
+                    if ($element->type->isObject()) {
+                        $fullyQualifiedName = new FullyQualifiedName($type);
+                        $type = $fullyQualifiedName->getName();
+                    }
+                    if ($element->type->isNullable) {
+                        $type = '?'.$type;
+                    }
                 }
                 $longestElement = max($longestElement, strlen($type));
             }
@@ -66,7 +82,7 @@ class Whitespace extends AbstractExtension
         $indentedLines = [];
         if ('code' === $type) {
             foreach ($lines as $line) {
-                $indentedLines[] = '    '.$line;
+                $indentedLines[] = str_repeat('    ', $level).$line;
             }
         }
         if ('phpdoc' === $type) {

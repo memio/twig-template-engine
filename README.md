@@ -37,7 +37,8 @@ use Memio\Model\Argument;
 
 // Initialize the code generator
 $loader = new \Twig\Loader\FilesystemLoader(__DIR__.'/templates');
-$twig = new \Twig\Environment($loader);
+// Twig escapes HTML by default, but the templates generate PHP code
+$twig = new \Twig\Environment($loader, ['autoescape' => false]);
 
 $line = new Memio\TwigTemplateEngine\TwigExtension\Line\Line();
 $line->add(new Memio\TwigTemplateEngine\TwigExtension\Line\ContractLineStrategy());
@@ -77,6 +78,8 @@ With this simple example, we get the following output:
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 namespace Vendor\Project;
 

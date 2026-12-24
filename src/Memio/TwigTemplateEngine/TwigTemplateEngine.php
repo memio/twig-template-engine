@@ -16,11 +16,11 @@ use Twig\Environment;
 
 class TwigTemplateEngine implements TemplateEngine
 {
-    public function __construct(private Environment $twig)
+    public function __construct(private readonly Environment $twig)
     {
     }
 
-    public function addPath(string $path)
+    public function addPath(string $path): void
     {
         $this->twig->getLoader()->prependPath($path);
     }

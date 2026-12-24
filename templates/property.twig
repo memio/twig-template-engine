@@ -1,7 +1,12 @@
+{% for attribute in property.attributes %}
+    #[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
 {% if property.propertyPhpdoc %}{% include 'phpdoc/property_phpdoc.twig' with {'property_phpdoc': property.propertyPhpdoc} %}{% endif %}
 {#- Trimming lines #}
     {{ property.visibility ~ ' ' }}
     {{- property.isStatic ? 'static ' -}}
+    {{- property.isReadonly ? 'readonly ' -}}
+    {{- property.type is not null ? ((property.type.isNullable and not property.type.isUnionType) ? '?' : '') ~ property.type.name|filter_namespace ~ ' ' -}}
     ${{ property.name -}}
-    {{ property.defaultValue ? (' = ' ~ property.defaultValue)|raw }};
+    {{ property.defaultValue is not empty ? (' = ' ~ property.defaultValue)|raw }};
 {#- Trimming lines -#}

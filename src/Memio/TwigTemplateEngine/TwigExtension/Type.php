@@ -13,6 +13,7 @@ namespace Memio\TwigTemplateEngine\TwigExtension;
 
 use Memio\Model\Argument;
 use Memio\Model\Contract;
+use Memio\Model\Enum;
 use Memio\Model\FullyQualifiedName;
 use Memio\Model\Type as ModelType;
 use Twig\Extension\AbstractExtension;
@@ -25,21 +26,22 @@ class Type extends AbstractExtension
     public function getFilters(): array
     {
         return [
-            new TwigFilter('filter_namespace', [$this, 'filterNamespace']),
+            new TwigFilter('filter_namespace', $this->filterNamespace(...)),
         ];
     }
 
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('has_typehint', [$this, 'hasTypehint']),
+            new TwigFunction('has_typehint', $this->hasTypehint(...)),
         ];
     }
 
     public function getTests(): array
     {
         return [
-            new TwigTest('contract', [$this, 'isContract']),
+            new TwigTest('contract', $this->isContract(...)),
+            new TwigTest('enum', $this->isEnum(...)),
         ];
     }
 
@@ -53,14 +55,18 @@ class Type extends AbstractExtension
         return $model instanceof Contract;
     }
 
+    public function isEnum($model): bool
+    {
+        return $model instanceof Enum;
+    }
+
     public function hasTypehint($model): bool
     {
         if (!$model instanceof Argument) {
             return false;
         }
-        $type = new ModelType($model->getType());
 
-        return $type->hasTypehint();
+        return $model->type->hasTypehint();
     }
 
     public function filterNamespace(string $stringType): string
@@ -72,6 +78,17 @@ class Type extends AbstractExtension
         $stringType = ltrim(ltrim($stringType, '?'));
 
         $type = new ModelType($stringType);
+
+        if ([] !== $type->types) {
+            $filteredParts = [];
+            foreach ($type->types as $part) {
+                $filteredPart = $this->filterNamespace($part->name);
+                $filteredParts[] = $part->isIntersectionType ? "($filteredPart)" : $filteredPart;
+            }
+
+            return implode($type->isIntersectionType ? '&' : '|', $filteredParts);
+        }
+
         if (!$type->isObject()) {
             return $nullablePrefix.$stringType;
         }
