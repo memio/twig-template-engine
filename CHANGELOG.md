@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 4.0.0-alpha3: PHP 8.1 requirement, enum and readonly support
+
+Dropped support for PHP <8.1
+
+* added enums and their cases
+* added `readonly` properties and arguments
+* added visibility and `final` on constants
+* added intersection types (namespace filtering per part)
+* upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
+* removed the Composer security bypass, Twig 3.32.1 can be installed with PHP 8.1
+
 ## 4.0.0-alpha2: Attribute, union type and constructor promotion support
 
 * added attribute rendering for arguments, methods, properties, constants, classes and interfaces

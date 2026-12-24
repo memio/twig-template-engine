@@ -1,0 +1,5 @@
+{% for attribute in enum_case.attributes %}
+    #[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
+    case {{ enum_case.name }}{{ enum_case.value is not null ? (' = ' ~ enum_case.value)|raw }};
+{#- Trimming lines -#}

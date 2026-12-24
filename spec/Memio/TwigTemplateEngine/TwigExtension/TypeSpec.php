@@ -11,6 +11,8 @@
 
 namespace spec\Memio\TwigTemplateEngine\TwigExtension;
 
+use Memio\Model\Contract;
+use Memio\Model\Enum;
 use PhpSpec\ObjectBehavior;
 
 class TypeSpec extends ObjectBehavior
@@ -43,5 +45,16 @@ class TypeSpec extends ObjectBehavior
     public function it_passes_through_non_object_union_types()
     {
         $this->filterNamespace('string|int')->shouldBe('string|int');
+    }
+
+    public function it_strips_namespaces_from_intersection_type_parts()
+    {
+        $this->filterNamespace('Countable&Vendor\Project\Foo')->shouldBe('Countable&Foo');
+    }
+
+    public function it_can_tell_if_a_model_is_an_enum()
+    {
+        $this->isEnum(new Enum('Vendor\Project\Status'))->shouldBe(true);
+        $this->isEnum(new Contract('Vendor\Project\MyInterface'))->shouldBe(false);
     }
 }

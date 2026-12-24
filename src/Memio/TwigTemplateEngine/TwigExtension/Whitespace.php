@@ -20,22 +20,22 @@ use Twig\TwigFunction;
 
 class Whitespace extends AbstractExtension
 {
-    public function __construct(private Line $line)
+    public function __construct(private readonly Line $line)
     {
     }
 
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('needs_line_after', [$this->line, 'needsLineAfter']),
+            new TwigFunction('needs_line_after', $this->line->needsLineAfter(...)),
         ];
     }
 
     public function getFilters(): array
     {
         return [
-            new TwigFilter('align', [$this, 'align']),
-            new TwigFilter('indent', [$this, 'indent']),
+            new TwigFilter('align', $this->align(...)),
+            new TwigFilter('indent', $this->indent(...)),
         ];
     }
 
@@ -45,7 +45,7 @@ class Whitespace extends AbstractExtension
         $longestElement = $elementLength;
         foreach ($collection as $element) {
             if (ParameterTag::class === $element::class) {
-                if ($element->type->isUnionType) {
+                if ([] !== $element->type->types) {
                     $filteredParts = [];
                     foreach ($element->type->types as $part) {
                         if ($part->isObject()) {
@@ -55,7 +55,7 @@ class Whitespace extends AbstractExtension
                             $filteredParts[] = $part->name;
                         }
                     }
-                    $type = implode('|', $filteredParts);
+                    $type = implode($element->type->isIntersectionType ? '&' : '|', $filteredParts);
                 } else {
                     $type = $element->type->getName();
                     if ($element->type->isObject()) {

@@ -41,7 +41,7 @@ return (new PhpCsFixer\Config())
 
         // [Symfony] defaults to `['elements' => ['const', 'method', 'property']]`
         // We exclude `method` for phpspec (no visibility keyword)
-        // We exclude `const` because we support PHP 8.0 (const visibility is optional)
+        // We exclude `const` because we support PHP 8.1 (const visibility is optional)
         'modifier_keywords' => ['elements' => ['property']],
 
         // [Symfony] defaults to `['elements' => ['arguments', 'arrays', 'parameters']]`

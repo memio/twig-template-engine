@@ -13,6 +13,7 @@ namespace Memio\TwigTemplateEngine\TwigExtension;
 
 use Memio\Model\Argument;
 use Memio\Model\Contract;
+use Memio\Model\Enum;
 use Memio\Model\FullyQualifiedName;
 use Memio\Model\Type as ModelType;
 use Twig\Extension\AbstractExtension;
@@ -25,21 +26,22 @@ class Type extends AbstractExtension
     public function getFilters(): array
     {
         return [
-            new TwigFilter('filter_namespace', [$this, 'filterNamespace']),
+            new TwigFilter('filter_namespace', $this->filterNamespace(...)),
         ];
     }
 
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('has_typehint', [$this, 'hasTypehint']),
+            new TwigFunction('has_typehint', $this->hasTypehint(...)),
         ];
     }
 
     public function getTests(): array
     {
         return [
-            new TwigTest('contract', [$this, 'isContract']),
+            new TwigTest('contract', $this->isContract(...)),
+            new TwigTest('enum', $this->isEnum(...)),
         ];
     }
 
@@ -51,6 +53,11 @@ class Type extends AbstractExtension
     public function isContract($model): bool
     {
         return $model instanceof Contract;
+    }
+
+    public function isEnum($model): bool
+    {
+        return $model instanceof Enum;
     }
 
     public function hasTypehint($model): bool
@@ -72,7 +79,7 @@ class Type extends AbstractExtension
 
         $type = new ModelType($stringType);
 
-        if ($type->isUnionType) {
+        if ([] !== $type->types) {
             $filteredParts = [];
             foreach ($type->types as $part) {
                 if ($part->isObject()) {
@@ -83,7 +90,7 @@ class Type extends AbstractExtension
                 }
             }
 
-            return implode('|', $filteredParts);
+            return implode($type->isIntersectionType ? '&' : '|', $filteredParts);
         }
 
         if (!$type->isObject()) {

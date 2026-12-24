@@ -5,6 +5,7 @@
 {#- Trimming lines #}
     {{ property.visibility ~ ' ' }}
     {{- property.isStatic ? 'static ' -}}
+    {{- property.isReadonly ? 'readonly ' -}}
     {{- property.type is not null ? ((property.type.isNullable and not property.type.isUnionType) ? '?' : '') ~ property.type.name|filter_namespace ~ ' ' -}}
     ${{ property.name -}}
     {{ property.defaultValue is not empty ? (' = ' ~ property.defaultValue)|raw }};

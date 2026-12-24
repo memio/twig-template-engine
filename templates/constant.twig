@@ -1,5 +1,7 @@
 {% for attribute in constant.attributes %}
     #[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
 {% endfor %}
+    {{ constant.isFinal ? 'final ' }}
+    {{- constant.visibility is not empty ? constant.visibility ~ ' ' -}}
     const {{ constant.name }} = {{ constant.value|raw }};
 {#- Trimming lines -#}
