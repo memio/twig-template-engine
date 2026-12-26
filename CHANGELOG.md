@@ -1,11 +1,6 @@
 # CHANGELOG
 
-## 4.0.0-alpha7: Trailing commas, multiline constructors (PHP 8.2)
-
-* added a comma after the last argument, when arguments are on many lines
-* constructors with arguments now always have each one on its own line
-
-## 4.0.0-alpha5: PHP 8.2 requirement, readonly classes and typed constants
+## 4.2.0: PHP 8.2 requirement, readonly classes and typed constants
 
 Dropped support for PHP <8.2
 
@@ -14,12 +9,7 @@ Dropped support for PHP <8.2
 * added unions of intersection types, e.g. `(Countable&Iterator)|null` (PHP 8.2)
 * upgraded dev tooling to PHP 8.2 rules, phpspec 8
 
-## 4.0.0-alpha4: PSR-12 methods
-
-* removed the space printed before the colon of return types: `getName(): string`
-* `abstract` is now printed before the visibility: `abstract public function`
-
-## 4.0.0-alpha3: PHP 8.1 requirement, enum and readonly support
+## 4.1.0: PHP 8.1 requirement, enums, readonly and PSR-12
 
 Dropped support for PHP <8.1
 
@@ -29,9 +19,15 @@ Dropped support for PHP <8.1
 * added intersection types (namespace filtering per part)
 * upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
 * removed the Composer security bypass, Twig 3.32.1 can be installed with PHP 8.1
+* removed the space printed before the colon of return types: `getName(): string`
+* `abstract` is now printed before the visibility: `abstract public function`
+* added a comma after the last argument, when arguments are on many lines
+* constructors with arguments now always have each one on its own line
 
-## 4.0.0-alpha2: Attribute, union type and constructor promotion support
+## 4.0.1: Attributes, union types and constructor promotion
 
+* upgraded memio/model (from ^3.0 to ^4.0)
+* upgraded memio/pretty-printer (from ^3.0 to ^4.0)
 * added attribute rendering for arguments, methods, properties, constants, classes and interfaces
 * added union type support (namespace filtering per part, correct nullable syntax)
 * added constructor property promotion support (visibility prefix on arguments)
@@ -40,15 +36,10 @@ Dropped support for PHP <8.1
 * added attributes on interface methods
 * fixed default values set to `0`, which weren't printed
 
-## 4.0.0-alpha1: PHP 8.0 and Twig 3 requirement
+## 4.0.0: PHP 8.0, twig 3
 
-Dropped support for PHP <8.0
-
-Other upgrades:
-
-* dropped support for Twig <3.0
-* upgraded memio/model (from ^3.0 to ^4.0)
-* upgraded memio/pretty-printer (from ^3.0 to ^4.0)
+* dropped support for PHP < 8.0
+* dropped support for twig < 3.0
 
 ## v3.0.4: Fixed Model v3 usage (more!)
 
