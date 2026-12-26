@@ -17,8 +17,11 @@ This package, `TwigTemplateEngine`, provides an implementation and templates for
 Install it using [Composer](https://getcomposer.org/download):
 
 ```console
-composer require memio/twig-template-engine:^3.0
+composer require memio/twig-template-engine:^4.0.1
 ```
+
+> **Note**: Twig no longer fixes security issues for PHP 8.0, so Composer refuses to install it there.
+> Upgrade to PHP 8.1 and Memio 4.1, or run `composer config audit.block-insecure false` first.
 
 ## Example
 

@@ -1,7 +1,9 @@
 # CHANGELOG
 
-## 4.0.0-alpha2: Attribute, union type and constructor promotion support
+## 4.0.1: Attributes, union types and constructor promotion
 
+* upgraded memio/model (from ^3.0 to ^4.0)
+* upgraded memio/pretty-printer (from ^3.0 to ^4.0)
 * added attribute rendering for arguments, methods, properties, constants, classes and interfaces
 * added union type support (namespace filtering per part, correct nullable syntax)
 * added constructor property promotion support (visibility prefix on arguments)
@@ -10,15 +12,10 @@
 * added attributes on interface methods
 * fixed default values set to `0`, which weren't printed
 
-## 4.0.0-alpha1: PHP 8.0 and Twig 3 requirement
+## 4.0.0: PHP 8.0, twig 3
 
-Dropped support for PHP <8.0
-
-Other upgrades:
-
-* dropped support for Twig <3.0
-* upgraded memio/model (from ^3.0 to ^4.0)
-* upgraded memio/pretty-printer (from ^3.0 to ^4.0)
+* dropped support for PHP < 8.0
+* dropped support for twig < 3.0
 
 ## v3.0.4: Fixed Model v3 usage (more!)
 
