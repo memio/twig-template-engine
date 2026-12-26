@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 4.0.0-alpha6: Trailing commas, multiline constructors (PHP 8.1)
+
+Same as 4.0.0-alpha4, for projects which still use PHP 8.1, with:
+
+* added a comma after the last argument, when arguments are on many lines
+* constructors with arguments now always have each one on its own line
+
 ## 4.0.0-alpha4: PSR-12 methods
 
 * removed the space printed before the colon of return types: `getName(): string`
