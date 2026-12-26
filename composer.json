@@ -18,8 +18,8 @@
         "Memio\\TwigTemplateEngine\\Config\\": "config"
     }},
     "require": {
-        "memio/model": "^4.0.0-alpha4",
-        "memio/pretty-printer": "^4.0.0-alpha3",
+        "memio/model": "^4.1",
+        "memio/pretty-printer": "^4.1",
         "php": "^8.1",
         "twig/twig": "^3.0"
     },
