@@ -2,10 +2,11 @@
     {%- include 'collection/arguments/inline.twig' with { 'argument_collection': method.arguments } only -%}
 {% endset %}
 {% set length_restriction = (22 + method.name | length) %}
+{% set is_multiline = method.arguments is not empty and (method.name | lower == '__construct' or inline|length > 80 - length_restriction) %}
 {% if method.isAbstract %}
     {{- ";" -}}
 {% else %}
-    {{- inline|length > 80 - (length_restriction | default(0)) ? " {\n" : "\n    {\n" }}
+    {{- is_multiline ? " {\n" : "\n    {\n" }}
     {{- method.body is not empty ? (method.body ~ "\n")|raw -}}
     {{ "    }" -}}
 {% endif %}

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 4.0.0-alpha7: Trailing commas, multiline constructors (PHP 8.2)
+
+* added a comma after the last argument, when arguments are on many lines
+* constructors with arguments now always have each one on its own line
+
 ## 4.0.0-alpha5: PHP 8.2 requirement, readonly classes and typed constants
 
 Dropped support for PHP <8.2

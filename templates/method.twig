@@ -8,7 +8,8 @@
     {{- method.isStatic ? 'static ' -}}
     function {{ method.name }}({% include 'collection/argument_collection.twig' with {
         'argument_collection': method.arguments,
-        'length_restriction': 22 + method.name | length
+        'length_restriction': 22 + method.name | length,
+        'is_multiline': method.name | lower == '__construct'
     } only %}){{ method.returnType is not empty ? ': ' ~ method.returnType|filter_namespace : '' -}}
     {%- include 'method_body.twig' with { 'method': method } only %}
 {#- Trimming lines -#}
