@@ -17,7 +17,7 @@ This package, `TwigTemplateEngine`, provides an implementation and templates for
 Install it using [Composer](https://getcomposer.org/download):
 
 ```console
-composer require memio/twig-template-engine:^3.0
+composer require memio/twig-template-engine:^4.2
 ```
 
 ## Example
@@ -37,7 +37,8 @@ use Memio\Model\Argument;
 
 // Initialize the code generator
 $loader = new \Twig\Loader\FilesystemLoader(__DIR__.'/templates');
-$twig = new \Twig\Environment($loader);
+// Twig escapes HTML by default, but the templates generate PHP code
+$twig = new \Twig\Environment($loader, ['autoescape' => false]);
 
 $line = new Memio\TwigTemplateEngine\TwigExtension\Line\Line();
 $line->add(new Memio\TwigTemplateEngine\TwigExtension\Line\ContractLineStrategy());
@@ -77,6 +78,8 @@ With this simple example, we get the following output:
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 namespace Vendor\Project;
 

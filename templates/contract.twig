@@ -1,3 +1,6 @@
+{% for attribute in contract.attributes %}
+#[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
 {% if contract.structurePhpdoc %}{% include 'phpdoc/structure_phpdoc.twig' with {'structure_phpdoc': contract.structurePhpdoc} %}{% endif %}
 interface {{ contract.name }}
     {{- contract.contracts is not empty ? ' extends ' }}

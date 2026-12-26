@@ -1,0 +1,4 @@
+{% for enum_case in enum_case_collection -%}
+    {% include 'enum_case.twig' with { 'enum_case': enum_case } only %}
+
+{% endfor -%}

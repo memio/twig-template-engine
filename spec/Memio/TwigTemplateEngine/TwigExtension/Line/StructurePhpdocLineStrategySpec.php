@@ -40,7 +40,7 @@ class StructurePhpdocLineStrategySpec extends ObjectBehavior
             ->setApiTag(new ApiTag())
         ;
 
-        $this->needsLineAfter($structurePhpdoc, StructurePhpdocLineStrategy::DESCRPTION)->shouldBe(true);
+        $this->needsLineAfter($structurePhpdoc, StructurePhpdocLineStrategy::DESCRIPTION)->shouldBe(true);
     }
 
     public function it_needs_an_empty_line_after_description_if_it_also_has_a_deprecation_tag()
@@ -50,7 +50,7 @@ class StructurePhpdocLineStrategySpec extends ObjectBehavior
             ->setDeprecationTag(new DeprecationTag())
         ;
 
-        $this->needsLineAfter($structurePhpdoc, StructurePhpdocLineStrategy::DESCRPTION)->shouldBe(true);
+        $this->needsLineAfter($structurePhpdoc, StructurePhpdocLineStrategy::DESCRIPTION)->shouldBe(true);
     }
 
     public function it_needs_an_empty_line_after_deprecation_tag_if_it_also_has_an_api_tag()

@@ -15,7 +15,7 @@ use Memio\Model\Phpdoc\StructurePhpdoc;
 
 class StructurePhpdocLineStrategy implements LineStrategy
 {
-    public const DESCRPTION = 'description';
+    public const DESCRIPTION = 'description';
     public const DEPRECATION_TAG = 'deprecation_tag';
 
     public function supports($model): bool
@@ -29,7 +29,7 @@ class StructurePhpdocLineStrategy implements LineStrategy
         $hasApiTag = (null !== $model->apiTag);
         $hasDeprecationTag = (null !== $model->deprecationTag);
 
-        if (self::DESCRPTION === $block) {
+        if (self::DESCRIPTION === $block) {
             return $hasDescription && ($hasApiTag || $hasDeprecationTag);
         }
         if (self::DEPRECATION_TAG === $block) {

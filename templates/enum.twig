@@ -1,0 +1,25 @@
+{% for attribute in enum.attributes %}
+#[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
+{% if enum.structurePhpdoc %}{% include 'phpdoc/structure_phpdoc.twig' with {'structure_phpdoc': enum.structurePhpdoc} %}{% endif %}
+enum {{ enum.name }}
+    {{- enum.backingType is not null ? ': ' ~ enum.backingType.name }}
+    {{- enum.contracts is not empty ? ' implements ' }}
+    {%- include 'collection/contract_collection.twig' with { 'contract_collection': enum.contracts } only %}
+{
+{% include 'collection/enum_case_collection.twig' with {
+    'enum_case_collection': enum.cases
+} only %}
+{% if needs_line_after(enum, 'cases') %}
+
+{% endif %}
+{% include 'collection/constant_collection.twig' with {
+    'constant_collection': enum.constants
+} only %}
+{% if needs_line_after(enum, 'constants') %}
+
+{% endif %}
+{% include 'collection/method_collection.twig' with {
+    'method_collection': enum.methods
+} only %}
+}
