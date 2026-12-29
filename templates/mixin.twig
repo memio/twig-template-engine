@@ -1,0 +1,28 @@
+{% for attribute in mixin.attributes %}
+#[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}]
+{% endfor %}
+{% if mixin.structurePhpdoc %}{% include 'phpdoc/structure_phpdoc.twig' with {'structure_phpdoc': mixin.structurePhpdoc} %}{% endif %}
+trait {{ mixin.name }}
+{
+{% include 'collection/mixin_collection.twig' with {
+    'mixin_collection': mixin.mixins
+} only %}
+{% if needs_line_after(mixin, 'mixins') %}
+
+{% endif %}
+{% include 'collection/constant_collection.twig' with {
+    'constant_collection': mixin.constants
+} only %}
+{% if needs_line_after(mixin, 'constants') %}
+
+{% endif %}
+{% include 'collection/property_collection.twig' with {
+    'property_collection': mixin.properties
+} only %}
+{% if needs_line_after(mixin, 'properties') %}
+
+{% endif %}
+{% include 'collection/method_collection.twig' with {
+    'method_collection': mixin.methods
+} only %}
+}

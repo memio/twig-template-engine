@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 4.3.0: traits
+
+* added traits, and `use` statements for them in classes, enums and other traits
+
 ## 4.2.0: PHP 8.2 requirement, readonly classes and typed constants
 
 Dropped support for PHP <8.2

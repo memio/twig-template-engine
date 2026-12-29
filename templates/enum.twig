@@ -7,6 +7,12 @@ enum {{ enum.name }}
     {{- enum.contracts is not empty ? ' implements ' }}
     {%- include 'collection/contract_collection.twig' with { 'contract_collection': enum.contracts } only %}
 {
+{% include 'collection/mixin_collection.twig' with {
+    'mixin_collection': enum.mixins
+} only %}
+{% if needs_line_after(enum, 'mixins') %}
+
+{% endif %}
 {% include 'collection/enum_case_collection.twig' with {
     'enum_case_collection': enum.cases
 } only %}
