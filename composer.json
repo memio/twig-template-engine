@@ -19,8 +19,8 @@
     }},
     "require": {
         "memio/model": "^4.3",
-        "memio/pretty-printer": "^4.2",
-        "php": "^8.2",
+        "memio/pretty-printer": "^4.3",
+        "php": "^8.3",
         "twig/twig": "^3.0"
     },
     "require-dev": {
