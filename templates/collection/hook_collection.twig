@@ -1,0 +1,4 @@
+{% for hook in hook_collection -%}
+    {% include 'hook.twig' with { 'hook': hook } only %}
+    {{- "\n" }}
+{%- endfor -%}

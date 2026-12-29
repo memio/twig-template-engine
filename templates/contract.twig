@@ -12,6 +12,12 @@ interface {{ contract.name }}
 {% if needs_line_after(contract, 'constants') %}
 
 {% endif %}
+{% include 'collection/properties/pure_virtual_collection.twig' with {
+    'property_collection': contract.properties
+} only %}
+{% if needs_line_after(contract, 'properties') %}
+
+{% endif %}
 {% include 'collection/methods/pure_virtual_collection.twig' with {
     'method_collection': contract.methods
 } only %}

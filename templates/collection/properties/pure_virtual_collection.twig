@@ -1,0 +1,5 @@
+{% for property in property_collection -%}
+    {{- not loop.first and property.propertyPhpdoc ? "\n" -}}
+    {% include 'property.twig' with { 'property': property, 'is_abstract': true } only %}
+    {{- "\n" }}
+{%- endfor -%}
