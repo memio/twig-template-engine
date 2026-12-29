@@ -13,6 +13,7 @@ namespace spec\Memio\TwigTemplateEngine\TwigExtension\Line;
 
 use Memio\Model\Constant;
 use Memio\Model\Method;
+use Memio\Model\Mixin;
 use Memio\Model\Objekt;
 use Memio\Model\Property;
 use Memio\TwigTemplateEngine\TwigExtension\Line\LineStrategy;
@@ -62,5 +63,16 @@ class ObjectLineStrategySpec extends ObjectBehavior
         ;
 
         $this->needsLineAfter($objekt, ObjectLineStrategy::PROPERTIES_BLOCK)->shouldBe(true);
+    }
+
+    public function it_needs_an_empty_line_after_mixins_if_it_also_has_something_else()
+    {
+        $objekt = (new Objekt('Vendor\Project\MyStructure'))
+            ->addMixin(new Mixin('Vendor\Project\HasName'))
+        ;
+        $this->needsLineAfter($objekt, ObjectLineStrategy::MIXINS_BLOCK)->shouldBe(false);
+
+        $objekt->addProperty(new Property('name'));
+        $this->needsLineAfter($objekt, ObjectLineStrategy::MIXINS_BLOCK)->shouldBe(true);
     }
 }

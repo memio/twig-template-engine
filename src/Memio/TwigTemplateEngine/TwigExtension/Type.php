@@ -15,6 +15,7 @@ use Memio\Model\Argument;
 use Memio\Model\Contract;
 use Memio\Model\Enum;
 use Memio\Model\FullyQualifiedName;
+use Memio\Model\Mixin;
 use Memio\Model\Type as ModelType;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
@@ -42,6 +43,7 @@ class Type extends AbstractExtension
         return [
             new TwigTest('contract', $this->isContract(...)),
             new TwigTest('enum', $this->isEnum(...)),
+            new TwigTest('mixin', $this->isMixin(...)),
         ];
     }
 
@@ -58,6 +60,11 @@ class Type extends AbstractExtension
     public function isEnum($model): bool
     {
         return $model instanceof Enum;
+    }
+
+    public function isMixin($model): bool
+    {
+        return $model instanceof Mixin;
     }
 
     public function hasTypehint($model): bool

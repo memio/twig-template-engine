@@ -18,6 +18,7 @@ class EnumLineStrategy implements LineStrategy
 {
     public const CASES_BLOCK = 'cases';
     public const CONSTANTS_BLOCK = 'constants';
+    public const MIXINS_BLOCK = 'mixins';
 
     public function supports($model): bool
     {
@@ -26,6 +27,9 @@ class EnumLineStrategy implements LineStrategy
 
     public function needsLineAfter($model, string $block): bool
     {
+        if (self::MIXINS_BLOCK === $block) {
+            return [] !== $model->mixins && ([] !== $model->cases || [] !== $model->constants || [] !== $model->methods);
+        }
         if (self::CASES_BLOCK === $block) {
             return [] !== $model->cases && ([] !== $model->constants || [] !== $model->methods);
         }

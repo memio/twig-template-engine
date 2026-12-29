@@ -7,6 +7,12 @@
     {{- objekt.contracts is not empty ? ' implements ' }}
     {%- include 'collection/contract_collection.twig' with { 'contract_collection': objekt.contracts } only %}
 {
+{% include 'collection/mixin_collection.twig' with {
+    'mixin_collection': objekt.mixins
+} only %}
+{% if needs_line_after(objekt, 'mixins') %}
+
+{% endif %}
 {% include 'collection/constant_collection.twig' with {
     'constant_collection': objekt.constants
 } only %}

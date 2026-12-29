@@ -17,6 +17,7 @@ use Memio\PrettyPrinter\Exception\InvalidArgumentException;
 class ObjectLineStrategy implements LineStrategy
 {
     public const CONSTANTS_BLOCK = 'constants';
+    public const MIXINS_BLOCK = 'mixins';
     public const PROPERTIES_BLOCK = 'properties';
 
     public function supports($model): bool
@@ -26,6 +27,9 @@ class ObjectLineStrategy implements LineStrategy
 
     public function needsLineAfter($model, string $block): bool
     {
+        if (self::MIXINS_BLOCK === $block) {
+            return [] !== $model->mixins && ([] !== $model->constants || [] !== $model->properties || [] !== $model->methods);
+        }
         if (self::CONSTANTS_BLOCK === $block) {
             return [] !== $model->constants && ([] !== $model->properties || [] !== $model->methods);
         }

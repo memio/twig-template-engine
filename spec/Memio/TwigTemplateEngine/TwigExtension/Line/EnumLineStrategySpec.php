@@ -15,6 +15,7 @@ use Memio\Model\Constant;
 use Memio\Model\Enum;
 use Memio\Model\EnumCase;
 use Memio\Model\Method;
+use Memio\Model\Mixin;
 use Memio\TwigTemplateEngine\TwigExtension\Line\EnumLineStrategy;
 use Memio\TwigTemplateEngine\TwigExtension\Line\LineStrategy;
 use PhpSpec\ObjectBehavior;
@@ -52,5 +53,16 @@ class EnumLineStrategySpec extends ObjectBehavior
 
         $enum->addMethod(new Method('methodOne'));
         $this->needsLineAfter($enum, EnumLineStrategy::CASES_BLOCK)->shouldBe(true);
+    }
+
+    public function it_needs_an_empty_line_after_mixins_if_it_also_has_something_else()
+    {
+        $enum = (new Enum('Vendor\Project\MyStructure'))
+            ->addMixin(new Mixin('Vendor\Project\HasName'))
+        ;
+        $this->needsLineAfter($enum, EnumLineStrategy::MIXINS_BLOCK)->shouldBe(false);
+
+        $enum->addCase(new EnumCase('Draft'));
+        $this->needsLineAfter($enum, EnumLineStrategy::MIXINS_BLOCK)->shouldBe(true);
     }
 }

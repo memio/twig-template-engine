@@ -13,6 +13,8 @@ namespace spec\Memio\TwigTemplateEngine\TwigExtension;
 
 use Memio\Model\Contract;
 use Memio\Model\Enum;
+use Memio\Model\Mixin;
+use Memio\Model\Objekt;
 use PhpSpec\ObjectBehavior;
 
 class TypeSpec extends ObjectBehavior
@@ -61,5 +63,11 @@ class TypeSpec extends ObjectBehavior
     {
         $this->isEnum(new Enum('Vendor\Project\Status'))->shouldBe(true);
         $this->isEnum(new Contract('Vendor\Project\MyInterface'))->shouldBe(false);
+    }
+
+    public function it_can_tell_if_a_model_is_a_mixin()
+    {
+        $this->isMixin(new Mixin('Vendor\Project\HasName'))->shouldBe(true);
+        $this->isMixin(new Objekt('Vendor\Project\User'))->shouldBe(false);
     }
 }
