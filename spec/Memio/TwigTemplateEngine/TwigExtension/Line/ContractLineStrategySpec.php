@@ -14,6 +14,7 @@ namespace spec\Memio\TwigTemplateEngine\TwigExtension\Line;
 use Memio\Model\Constant;
 use Memio\Model\Contract;
 use Memio\Model\Method;
+use Memio\Model\Property;
 use Memio\TwigTemplateEngine\TwigExtension\Line\ContractLineStrategy;
 use Memio\TwigTemplateEngine\TwigExtension\Line\LineStrategy;
 use PhpSpec\ObjectBehavior;
@@ -40,5 +41,18 @@ class ContractLineStrategySpec extends ObjectBehavior
         ;
 
         $this->needsLineAfter($contract, ContractLineStrategy::CONSTANTS_BLOCK)->shouldBe(true);
+    }
+
+    public function it_needs_an_empty_line_after_properties_if_it_also_has_methods()
+    {
+        $contract = (new Contract('Vendor\Project\HasName'))
+            ->addConstant(new Constant('MAX_LENGTH', '42'))
+            ->addProperty(new Property('name'))
+        ;
+        $this->needsLineAfter($contract, ContractLineStrategy::CONSTANTS_BLOCK)->shouldBe(true);
+        $this->needsLineAfter($contract, ContractLineStrategy::PROPERTIES_BLOCK)->shouldBe(false);
+
+        $contract->addMethod(new Method('rename'));
+        $this->needsLineAfter($contract, ContractLineStrategy::PROPERTIES_BLOCK)->shouldBe(true);
     }
 }

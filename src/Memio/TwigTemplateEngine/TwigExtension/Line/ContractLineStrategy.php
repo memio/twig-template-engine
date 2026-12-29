@@ -17,6 +17,7 @@ use Memio\PrettyPrinter\Exception\InvalidArgumentException;
 class ContractLineStrategy implements LineStrategy
 {
     public const CONSTANTS_BLOCK = 'constants';
+    public const PROPERTIES_BLOCK = 'properties';
 
     public function supports($model): bool
     {
@@ -26,7 +27,10 @@ class ContractLineStrategy implements LineStrategy
     public function needsLineAfter($model, string $block): bool
     {
         if (self::CONSTANTS_BLOCK === $block) {
-            return [] !== $model->constants && [] !== $model->methods;
+            return [] !== $model->constants && ([] !== $model->properties || [] !== $model->methods);
+        }
+        if (self::PROPERTIES_BLOCK === $block) {
+            return [] !== $model->properties && [] !== $model->methods;
         }
 
         throw new InvalidArgumentException('The function needs_line_after does not support given "'.$block.'"');

@@ -1,0 +1,4 @@
+        {{ hook.name }} {{ "{\n" }}
+    {{- hook.body is not empty ? (hook.body ~ "\n")|raw }}
+    {{- '        }' }}
+{#- Trimming lines -#}

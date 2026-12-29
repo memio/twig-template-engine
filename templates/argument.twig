@@ -1,5 +1,6 @@
 {% for attribute in argument.attributes %}#[{{ attribute.name }}{{ attribute.arguments ? '(' ~ attribute.arguments ~ ')' }}] {% endfor %}
 {{- argument.visibility is not empty ? argument.visibility ~ ' ' }}
+{{- argument.setVisibility is not empty ? argument.setVisibility ~ '(set) ' }}
 {{- argument.isReadonly ? 'readonly ' }}
 {{- has_typehint(argument) ? ((argument.type.isNullable and not argument.type.isUnionType) ? '?' : '') ~ argument.type.name|filter_namespace ~ ' ' }}
 {{- argument.isVariadic ? '...' }}${{ argument.name -}}

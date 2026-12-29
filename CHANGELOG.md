@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 4.4.0: PHP 8.4 requirement, property hooks, set visibility and final properties
+
+Dropped support for PHP <8.4
+
+* added property hooks, and properties in interfaces
+* added set visibility to properties and promoted arguments, e.g. `public private(set)`
+* added `final` properties
+* upgraded dev tooling to PHP 8.4 rules
+
 ## 4.3.0: PHP 8.3 requirement, traits
 
 Dropped support for PHP <8.3
